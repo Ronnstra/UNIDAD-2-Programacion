@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane prefHeight="500" prefWidth="700" style="-fx-background-color: linear-gradient(to bottom right, #87CEFA, #E0FFFF);" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="pe.edu.upeu.asistencia.control.AsistenciaController">
+
+    <VBox alignment="CENTER" spacing="20">
+
+        <!-- Título -->
+        <Label style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #1E3A8A;" text="Ingreso Usuario Aerolíneas" />
+
+        <!-- Imagen -->
+        <ImageView fitHeight="175.0" fitWidth="222.0">
+            <image>
+                <Image url="@/images/avion.png" />
+            </image>
+        </ImageView>
+
+        <!-- Formulario -->
+        <GridPane alignment="CENTER" hgap="10" vgap="15">
+
+            <Label text="Nombre de Usuario:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+            <TextField fx:id="txtNombre" prefWidth="250" promptText="Ingrese su nombre" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+            <Label text="Código de Usuario:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+            <TextField fx:id="txtCodigo" prefWidth="250" promptText="Ingrese código de usuario" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+            <Label text="DNI:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+            <TextField fx:id="txtDni" prefWidth="250" promptText="Ingrese su DNI" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+            <!-- Botón centrado -->
+            <HBox alignment="CENTER" GridPane.columnIndex="0" GridPane.columnSpan="2" GridPane.rowIndex="3">
+                <Button fx:id="btnEnviar" maxWidth="150" onAction="#enviarDatos" style="-fx-background-color: #1E40AF; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand;" text="Ingresar" />
+            </HBox>
+         <columnConstraints>
+            <ColumnConstraints />
+            <ColumnConstraints />
+         </columnConstraints>
+         <rowConstraints>
+            <RowConstraints />
+            <RowConstraints />
+            <RowConstraints />
+            <RowConstraints />
+         </rowConstraints>
+
+        </GridPane>
+
+        <!-- Usuarios registrados -->
+        <Label style="-fx-font-size: 14px; -fx-font-weight: bold;" text="Usuarios Registrados:" />
+
+        <HBox alignment="CENTER">
+            <TextArea fx:id="txtAreaUsuarios" editable="false" prefHeight="120" prefWidth="400" style="-fx-background-color: #F0F8FF; -fx-border-color: #1E40AF; -fx-border-width: 2;" wrapText="true" />
+        </HBox>
+        <!-- Mensajes -->
+        <Label fx:id="lblResultado" style="-fx-font-size: 14px; -fx-text-fill: green;" text="" />
+
+    </VBox>
+</StackPane>
